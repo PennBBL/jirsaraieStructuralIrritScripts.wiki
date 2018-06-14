@@ -56,12 +56,15 @@ Final RDS:`/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n14
 ### CSV File: Cortical Thickness
 
 3) Read in the NMF master data set into R then separate the two time points by merging them with their scanids that can be found in the given RDS files.
-4) Write function to first subtract NMF columns from TP2 - by NMF columns from TP1 then divide those values by TP1 again. This would give us the percent of change between both timepoints: `(TP2[c] - TP1[c])/TP1[c]`
-5) Read in the longitudinal RDS file into R to create a deltaAge variable by subtracting TP2age by TP1age then divide the percent change between time ooints 
+4) Write function to first subtract NMF columns from TP2 by NMF columns from TP1 then divide those values by TP1 columns. This would give us the percent of change between both timepoints: `PercentChange<-(TP2[c] - TP1[c])/TP1[c]`
+5) Read in the longitudinal RDS file into R to create a deltaAge variable by subtracting TP2age by TP1age then divide the percent change between the two time point by delta age to get annual rate change: Final<-PercentChange/RDS['DeltaAge']
+6) Save the final data set for analysis: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Nmf24BasesCT_Rate.csv
+ 
+### Analysis
 
-
-6)  
-
+6) Data was analyzed with the GAM regional wrapper using FDR correction and the model that consisted of: `gam(AnnualRateChangeNetworks~gam(s(AgeTP1, k=4)+log(ARI+1)+Sex+Avg(manualQARating))`
+7) The output of the main longitudinal analysis was saved here:
+`/data/jux/BBL/projects/jirsaraieStructuralIrrit/output/n137_Rate_NMF/n137_rds_n137_Demo+ARI+QA_20180401_inclusion_DeltaEXCLUDE_ROI_n137_Nmf24BasesCT_Rate/gam_formula_TP1ageAtScan1_ari_log_DeltaManualRating_sex_coefficients.csv`
 
 
 
