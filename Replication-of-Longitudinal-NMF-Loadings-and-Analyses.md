@@ -57,7 +57,7 @@ Final RDS:`/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n14
 
 3) Read in the NMF master data set into R then separate the two time points by merging them with their scanids that can be found in the given RDS files.
 4) Write function to first subtract NMF columns from TP2 by NMF columns from TP1 then divide those values by TP1 columns. This would give us the percent of change between both timepoints: `PercentChange<-(TP2[c] - TP1[c])/TP1[c]`
-5) Read in the longitudinal RDS file into R to create a deltaAge variable by subtracting TP2age by TP1age then divide the percent change between the two time point by delta age to get annual rate change: Final<-PercentChange/RDS['DeltaAge']
+5) Read in the longitudinal RDS file into R to create a deltaAge variable by subtracting TP2age by TP1age then divide the percent change between the two time point by delta age to get annual rate change: `Final<-PercentChange/RDS['DeltaAge']`
 6) Save the final data set for analysis: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Nmf24BasesCT_Rate.csv
  
 ### Analysis
