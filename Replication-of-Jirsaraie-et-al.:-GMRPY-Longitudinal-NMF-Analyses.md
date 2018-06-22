@@ -4,6 +4,8 @@ Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 {@robert provide code and description to get from n=144 sample freeze to final cross sectional and longitudinal analyses.  Want to be able to reproduce a) TP1 sample, b) TP2 sample, c) longitudinal sample}
 
 
+{@robert: please add path to code / make sure ALL code is in github repo / link to repo code in wiki}
+
 # Non-Negative Matrix Factorization Loadings
 
 ### Processing on CfN
@@ -12,8 +14,9 @@ Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 2) Make copies of the TP2_CorticalThicknessNormalizedToTemplate_2mm images and smooth them by 4mm then transfer into a seprate directory:`/data/jux/BBL/studies/grmpy/processedData/NMF/ctSmooth`
 3) Make additional copies of the TP2_CorticalThicknessNormalizedToTemplate_2mm then binarize and threshold by .1 to create subject-level masks that will be stored in a separate directory: `/data/jux/BBL/studies/grmpy/processedData/NMF/ctMasks`
 4) Merge the subject-level masks together to create a group-level mask: `/data/jux/BBL/studies/grmpy/processedData/NMF/ctMasks/n281_ctMask_thr9_2mm.nii.gz`
-5) Create a cohort file of bblids and scanids from all the subjects that are in the ctRaw directory.
-6) Create two separate subject files that will be used for the split-half reproducibility analysis, which was split while controlling for age, sex, race, QArating, and irritability (ARI). The original separation generated these two subject files: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/creationNMF/n140_T1_test_bblids_scanids.csv`
+5) Create a subject list of bblids and scanids from all the subjects that are in the ctRaw directory.
+{@robert: provide path to file}
+6) Create two separate subject list that will be used for the split-half reproducibility analysis, which was split while controlling for age, sex, race, QArating, and irritability (ARI). The original separation generated these two subject files: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/creationNMF/n140_T1_test_bblids_scanids.csv`
 `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/creationNMF/n141_T1_train_bblids_scanids.csv`
 7) Transfer the group-level mask, all ctSmooth images, and the three cohort file to CBICA where they will be used for NMF.
 
@@ -26,6 +29,9 @@ Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/n140_test`
 `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/n141_train`
 10) Run a script that will calculate the reproducibility between the two samples by making a graph of the Adjusted Rand Index: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/graphs/splithalf/AdjustedRandIndex_CT.png`
+
+{@robert:you skipped a step! what about running NMF on the complete sample w/ 24 components?}{
+
 11) After choosing 24 components, run a format script that will transport the data into a single spreadsheet: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/dataset/NmfResults24Bases_CT.csv`
 12) Run a script that will combine the master spreadsheet with the bblids and scanids that were produced from the cohort file of all subjects that was transferred from CfN: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/dataset/n281_Nmf24Bases_CT_bblids.csv`
 13) Transfer the Final spreadsheet with bblids and scanids to CfN for statistical Analysis
@@ -35,7 +41,7 @@ Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 
 ### RDS File: Covariates
 1) Download all demographic and irritability data from RedCap (GRMPY DataEntry Interviews #tracker & BBL Self-report and State/Trait Scales #collection). 
-2) Load these two downloaded data-sets, a cohort file, and the QA data into R so they may be merge into one spreadsheet that contains only subjects from the cohort file. 
+2) Load these two downloaded data-sets, a cohort file, and the QA data into R so they may be merge into one spreadsheet that contains only subjects from the cohort file. {@robert: need a script for this}
 3) Create summary score of ARI by taking the sum of the 6 ARI items. Apply a log transform to normalize the skewed distribution: log(ARI+1).
 4) Save the final spreadsheet as an RDS file, which can be found here: 
 Final RDS:`/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n141_Demo+ARI+QA_20180322.rds`
@@ -44,15 +50,20 @@ Final RDS:`/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n14
 5) Read the NMF data and the cohort file from TP2 subjects into R. Merge the datasets by scanids to select only the NMF data from TP2 subjects into a single file, then save the output without the covariates: 
 `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n141_Nmf24BasesCT_TP2.csv`
 
+{@robert: need code}
+
 ### Analysis
 
 6) Data was analyzed with the GAM regional wrapper using FDR correction and the model that consisted of: `gam(NMFnetworks~s(Age, k=4)+log(ARI+1)+sex+manualQArating)`
+
+{@robert: need code for GAM wrapper}
+
 7) The output of the main TP2 analysis was saved here:
 `/data/jux/BBL/projects/jirsaraieStructuralIrrit/output/n141_TP2_NMF/n141_rds_n141_Demo+ARI+QA_20180322_inclusion_T1exclude_ROI_n141_Nmf24BasesCT_TP2/gam_formula_sageatscank4_ari_log_rating_sex_coefficients.csv`
 
 # Longitudinal Annual Percent Change Analysis
 
-### RDS File: Covariates
+### RDS File: Covariates  {@robert need code}
 1) Collect Time point 1 data from the GO1 datafreeze, but only select subjects that have the same bblids as TP2:
 `/data/jux/BBL/studies/pnc/pncDataFreeze20170905/n1601_dataFreeze/demographics/n1601_demographics_go1_20161212.csv `
 2) Add a prefix to variables from the TP1 data set indicating they are from baseline then bind columns from both time points to create master rds file: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Demo+ARI+QA_20180401.rds`
@@ -62,7 +73,7 @@ Final RDS:`/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n14
 3) Read in the NMF master data set into R then separate the two time points by merging them with their scanids that can be found in the given RDS files.
 4) Write function to first subtract NMF columns from TP2 by NMF columns from TP1 then divide those values by TP1 columns. This would give us the percent of change between both timepoints: `PercentChange<-(TP2[c] - TP1[c])/TP1[c]`
 5) Read in the longitudinal RDS file into R to create a deltaAge variable by subtracting TP2age by TP1age then divide the percent change between the two time point by delta age to get annual rate change: `Final<-PercentChange/RDS['DeltaAge']`
-6) Save the final data set for analysis: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Nmf24BasesCT_Rate.csv
+6) Save the final data set for analysis: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Nmf24BasesCT_Rate.csv`
  
 ### Analysis
 
