@@ -1,5 +1,9 @@
 Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 
+# Replication of sample selection
+{@robert provide code and description to get from n=144 sample freeze to final cross sectional and longitudinal analyses.  Want to be able to reproduce a) TP1 sample, b) TP2 sample, c) longitudinal sample}
+
+
 # Non-Negative Matrix Factorization Loadings
 
 ### Processing on CfN
