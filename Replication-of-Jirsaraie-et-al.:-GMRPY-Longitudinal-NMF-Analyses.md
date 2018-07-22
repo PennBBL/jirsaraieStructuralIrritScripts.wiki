@@ -1,6 +1,18 @@
 Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 
-# Replication of sample selection
+# Replication of Sample Selection
+
+### Timepont 1 Sample
+All data for TP1 sample was pulled from the PNC datafreeze using the CITE script. This script matches the bblids from TP1 and TP2 to find only the 144 subjects of interest and create spreadsheets of their baseline data.
+
+### Timepoint 2 Sample
+The TP2 sample consisted of the first 144 participants that were recruited into the follow-up study (GRMPY). All subjects had a T1-weighted scan that was processed in the same cohort through the XCP pipeline (version 5). Demographic and clinical data was pulled from Psycha1 and processed using the CITE script.
+
+
+### Longitudinal Sample
+Data from both timepoints were combined to create the longitudinal sample, but 6 T1-weighted scans were excluded due to poor quality ratings and 1 subject's baseline irritability data was missing. After these exclusions, the longitudinal sample consisted of 137 participants that had usable data from both timepoints.
+
+
 {@robert provide code and description to get from n=144 sample freeze to final cross sectional and longitudinal analyses.  Want to be able to reproduce a) TP1 sample, b) TP2 sample, c) longitudinal sample}
 
 
