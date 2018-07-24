@@ -18,6 +18,7 @@ Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP
 The _**CombineTimepoints.R**_ script combined data from both timepoints to create a longitudinal sample of 281 images, as 6 T1-weighted images were excluded because of poor image quality and 1 image was excluded due to missing clinical data. These 281 images were used to create the NMF raw values and loadings. To prepare the data for analyses, the _**CITE**_ script prepared the psychometric data and the _**CITE**_ script used the raw NMF values to calculate the annualized percent change in cortical thickness for the 137 participants that had usable data from both timepoints. 
 
 Neuroimaging File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Nmf24BasesCT_COMBAT_Rate.csv`
+
 Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Demo+ARI+QA_20180401.rds`
 
 
