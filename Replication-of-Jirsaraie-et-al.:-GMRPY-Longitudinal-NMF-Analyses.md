@@ -25,7 +25,9 @@ Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Ra
 
 ### Processing on CfN
 
-1) Gather all the TP2_CorticalThicknessNormalizedToTemplate_2mm images that passed QA from both time points into one directory: `/data/jux/BBL/studies/grmpy/processedData/NMF/ctRaw`
+1) 
+
+ Gather all the TP2_CorticalThicknessNormalizedToTemplate_2mm images that passed QA from both time points into one directory: `/data/jux/BBL/studies/grmpy/processedData/NMF/ctRaw`
 2) Make copies of the TP2_CorticalThicknessNormalizedToTemplate_2mm images and smooth them by 4mm then transfer into a seprate directory:`/data/jux/BBL/studies/grmpy/processedData/NMF/ctSmooth`
 3) Make additional copies of the TP2_CorticalThicknessNormalizedToTemplate_2mm then binarize and threshold by .1 to create subject-level masks that will be stored in a separate directory: `/data/jux/BBL/studies/grmpy/processedData/NMF/ctMasks`
 4) Merge the subject-level masks together to create a group-level mask: `/data/jux/BBL/studies/grmpy/processedData/NMF/ctMasks/n281_ctMask_thr9_2mm.nii.gz`
