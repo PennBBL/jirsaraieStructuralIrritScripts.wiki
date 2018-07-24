@@ -2,21 +2,24 @@ Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 
 # Replication of Sample Selection
 
-### Timepont 1 Sample
-All data for TP1 sample was pulled from the PNC datafreeze using the CITE script. This script matches the bblids from TP1 and TP2 to find only the 144 subjects of interest and create spreadsheets of their baseline data.
+### Timepont 1 Sample (TP1)
+All demographic, clinical, quality assurance, and neuroimaging data for TP1 sample was pulled from the PNC datafreeze using the _**TP1CohortCollection.sh**_ script. This script matches the bblids from TP1 and TP2 to find the 144 subjects of interest, recodes variables for consistency, and creates separate spreadsheets of their baseline neuroimaging and psychometric data. Of these 144 subjects, 3 were excluded from the analyses due to poor image quality and 1 from missing clinical data to create a final sample of 140 subjects.
 
-### Timepoint 2 Sample
-The TP2 sample consisted of the first 144 participants that were recruited into the follow-up study (GRMPY). All subjects had a T1-weighted scan that was processed in the same cohort through the XCP pipeline (version 5). Demographic and clinical data was pulled from Psycha1 and processed using the CITE script.
+Neuroimaging File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n140_TP1_NMF/n140_Nmf24BasesCT_COMBAT_TP1.csv`    
+Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n140_TP1_NMF/n140_ARI+DEMO+QA_20180531.rds`
 
+### Timepoint 2 Sample (TP2)
+The TP2 sample consisted of the first 144 participants that were recruited into the follow-up study (GRMPY). All subjects had a T1-weighted scan that was processed in the same cohort through the XCP pipeline (version 5), and R.J.J. completed quality assurance ratings of each image. The _**CITE**_ script then pulled all demographic and clinical data from Psycha1, created summary scores, and combined the demographic, clinical, and quality control data into a single psychometric spreadsheet. 3 subjects were excluded from analyses due to poor image quality resulting in a final sample of 141 subjects.
+
+Neuroimaging File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n141_Nmf24BasesCT_COMBAT_TP2.csv`  
+Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n141_TP2_NMF/n141_Demo+ARI+QA_20180322.rds`
 
 ### Longitudinal Sample
-Data from both timepoints were combined to create the longitudinal sample, but 6 T1-weighted scans were excluded due to poor quality ratings and 1 subject's baseline irritability data was missing. After these exclusions, the longitudinal sample consisted of 137 participants that had usable data from both timepoints.
+The _**CombineTimepoints.R**_ script combined data from both timepoints to create a longitudinal sample of 281 images, as 6 T1-weighted images were excluded because of poor image quality and 1 image was excluded due to missing clinical data. These 281 images were used to create the NMF raw values and loadings. To prepare the data for analyses, the _**CITE**_ script prepared the psychometric data and the _**CITE**_ script used the raw NMF values to calculate the annualized percent change in cortical thickness for the 137 participants that had usable data from both timepoints. 
 
+Neuroimaging File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Nmf24BasesCT_COMBAT_Rate.csv`
+Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n137_Rate_NMF/n137_Demo+ARI+QA_20180401.rds`
 
-{@robert provide code and description to get from n=144 sample freeze to final cross sectional and longitudinal analyses.  Want to be able to reproduce a) TP1 sample, b) TP2 sample, c) longitudinal sample}
-
-
-{@robert: please add path to code / make sure ALL code is in github repo / link to repo code in wiki}
 
 # Non-Negative Matrix Factorization Loadings
 
