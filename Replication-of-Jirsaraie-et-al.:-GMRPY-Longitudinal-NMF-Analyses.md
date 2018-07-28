@@ -3,7 +3,7 @@ Author: Robert Jirsaraie | Date: 06/12/2018 | Replicator: Antonia Kaczkurkin
 # Replication of Sample Selection
 
 ### Timepont 1 Sample (TP1)
-All demographic, clinical, quality assurance, and neuroimaging data for TP1 sample was pulled from the PNC datafreeze using the _**TP1_AllData.R**_ script. This script matches the bblids from TP1 and TP2 to find the 144 subjects of interest, recodes variables for consistency, and creates separate spreadsheets of their baseline neuroimaging and psychometric data. Of these 144 subjects, 3 were excluded from the analyses due to poor image quality and 1 from missing clinical data to create a final TP1 sample of 140 subjects.
+All data for TP1 sample was pulled from the PNC datafreeze using the _**TP1_AllData.R**_ script. This script matches the bblids from TP1 and TP2 to find the 144 subjects of interest, recodes variables for consistency, and creates separate spreadsheets of their baseline neuroimaging and psychometric data. Of these 144 subjects, 3 were excluded from the analyses due to image quality and 1 from missing clinical data to create a final TP1 sample of 140 subjects.
 
 Neuroimaging File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n140_TP1_NMF/n140_Nmf24BasesCT_COMBAT_TP1.csv`    
 Psychometric File: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/n140_TP1_NMF/n140_ARI+DEMO+QA_20180531.rds`
