@@ -41,14 +41,23 @@ Test Subject List: `/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/creatio
 The smooth CT maps, group-level CT mask, and three subject lists were transferred to CBICA using the _**CfNtransferCBICA.sh**_ script. TRANSFEREEEE
 
 ### NMF Processing on CBICA
-Three fixed scripts need to be in the scripts directory on CBICA prior to executing NMF analyses, including _**submit_script_extractBasesMT.sh**_ to submit NMF jobs, _**Hungarian.m**_ for split-half reproducibility functions, and 
+Three fixed scripts need to be on CBICA prior to executing NMF analyses, including _**submit_script_extractBasesMT.sh**_ to submit NMF jobs, _**extractBasesMT**_ to conduct NMF analyses, _**Hungarian.m**_ for split-half reproducibility functions, and _**clustering_adjustedRand_fast.m**_ to evaluate reproduciblity.
+
+CBICA Scripts: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/scripts/`
+
+NMF was run on the full sample using the _**Run_Full_NMF_CT.sh**_ script. The CITE matlab script evaluated the ideal number of NMF loadings for the full sample using a reconstruction error gradient -- run path before calling script: addpath('/sbia/sbiasfw/external/matlab/extras/nifti/20130306/').
+
+Full-Sample Output: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/n281_Full/NumBases*/OPNMF/`
+
+Loadings Evaluation: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/graphs/full/reconstructionErrorGradient_CT.png`
 
 
-Submit NMF Jobs: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/scripts/`    
-: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/scripts/`    
-Split-Half Reproducibility Functions: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/scripts/`       
+![](https://lh3.googleusercontent.com/DeBl8DGLYYfRoEE30aRsVet1eaMTkuK5yGdXMg6krpcVOx6h9m6ISgQAZicAyPo0lkmxcavxnb5qDiilGi8cSbcTvC6Zi8NXDxJjp0X3SXTefRJyDLjgH5kyF5BnSDANJTznAPTfZyBY_iiCLkG01G7sobA5f4l9NR3ai1Lt-5diSQ515jT8iTDW-XAxbyBN5cxwRHvaGHLrdbxD8PBaXLhwuR2W4GWt_3RPOdZf_r-Ol5XQdtS58xbUUqEN2zwjf54rqG0Rsaa4DDtNAtdvAA9TN_7Hlo6IoXfEpvqjnCi24Vnd-mi_bTagAMNriWb2KIYw0GEviv-KJnZ4GEXfrSScjAhVK3l4bO51l6pPs899mO4DkOu7BfJ91PN5_RTzC466Y_Xm7XTVHn6hejwrM5piCmknu2EBh7plb2-yS4_5qs0gPCQVueFsC7dt-cYz7xSvt3AF8u91R7fAee6-HgWpR548pb7n9ETq0psAm5h5BWOOUwW-oGcWjaFFQ9fOI0IT3Pqpyi1GLEQTObCdJfdfNIDHhIFBY13CLweyf3wxoRlDSVaHeflriW4wfRCGCLcuvuBG-GmdYWulAbG1lkNybCSoNlvpSX2gNes=w293-h220-no)
 
-NMF analyses were conducted separately on the full sample ()  and the split-half sample (), which output the NMF loadings in the following directories:
+
+
+
+NMF analyses were conducted separately on the full sample ()  and the split-half sample (), which output the NMF loadings in the following directories: 
 
 
 
