@@ -62,33 +62,9 @@ Adjusted Rand Index: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/g
 
 ![](https://lh3.googleusercontent.com/Ngyb4Fl3h-lo9QJu8i1FAlPziMuhTzlW-y62ByQDSUo5s9sk4V67GuMuvUGgqMsd9pHrLydSvIJ8Sxe-Y3DJNG9jh3QPe5OczkaUb6JeGpDO74MzAFR6a8w2Gj2W0adPRa5K-kbJXjs3VVwxflCDTdaY3CYZqgvqo-w5sXtqwzBG1BCttfRNOta9kpeJ-V7wkcnM8sqOQ4IOpwoqNl0Ncz4RP75Jey0GtvpcstCZfuAkyVyFBwxnkcDQakDObxhIDpbFs4sqQ4cFPmDJMnA5iW2u9mKUQOwMp3qtPrpUkWhgqWNKxM73sqcXJI1uI52N90LeF4mNJConAcs0iD261uj6uynwmJkBKOJAqh0oIGC4uUiPhOkA7zZiY5sHfspraD3z5e_TeFsCU58OdXwLQaVHqIoq0AiT4Wc_A1ZZHkPyUu98haslJ5ClIp0Khl-V_vKDyECOHxxHX6jiXFbVhrXr1nKywj05iihxP8D7CpMgf6eX5PEFyoQ3FCqDKuhgn8-DHFCsn7a74ROdyFyqy0_11c23wliQPAMTGOXwNA1Vqcc_hREI_gJvnG8yT3BPASYI3eeqL0HRVTT4MeMLKW7lkhnojpAp4vgHcyc=w293-h220-no)
 
+A final spreadsheet containing data from the 24 network solution was generated using the CITE that merged the subject-level data and the CITE script that matched subjects values with their bblids.
 
-NMF analyses were conducted separately on the full sample ()  and the split-half sample (), which output the NMF loadings in the following directories: 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-9) Run NMF separately on both samples and save the output in separate directories:
-`/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/n140_test`
-`/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/n141_train`
-10) Run a script that will calculate the reproducibility between the two samples by making a graph of the Adjusted Rand Index: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/graphs/splithalf/AdjustedRandIndex_CT.png`
-
-{@robert:you skipped a step! what about running NMF on the complete sample w/ 24 components?}{
-
-11) After choosing 24 components, run a format script that will transport the data into a single spreadsheet: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/dataset/NmfResults24Bases_CT.csv`
-12) Run a script that will combine the master spreadsheet with the bblids and scanids that were produced from the cohort file of all subjects that was transferred from CfN: `/cbica/projects/pncNmf/grmpyNMF/n281_Final_201804/output/dataset/n281_Nmf24Bases_CT_bblids.csv`
-13) Transfer the Final spreadsheet with bblids and scanids to CfN for statistical Analysis
-`/data/jux/BBL/projects/jirsaraieStructuralIrrit/data/creationNMF/n281_Nmf24Bases_CT_bblids.csv`
+Final Spreadsheet:
 
 # TP2 Main Cross-sectional Analysis
 
